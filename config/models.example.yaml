@@ -1,0 +1,28 @@
+default_provider: ollama
+providers:
+  ollama:
+    enabled: true
+    endpoint: http://127.0.0.1:11434
+    timeout_seconds: 120
+  mlx:
+    enabled: false
+    endpoint: http://127.0.0.1:8080
+    timeout_seconds: 180
+models:
+  assistant:
+    provider: ollama
+    model: qwen3.5:4b
+    capabilities: [chat, streaming, structured_output]
+  reasoning:
+    provider: mlx
+    model: mlx-community/Qwen3.5-4B-Instruct-4bit
+    capabilities: [chat, streaming]
+  embeddings:
+    provider: ollama
+    model: nomic-embed-text
+    capabilities: [embeddings]
+resource_policy:
+  max_concurrent_generations: 1
+  max_concurrent_embeddings: 1
+  prefer_single_resident_generation_model: true
+  allow_automatic_cloud_fallback: false
