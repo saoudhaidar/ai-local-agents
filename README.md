@@ -45,6 +45,16 @@ pytest
 
 Set `LAA_RUN_INTEGRATION=1` to run local service integration tests.
 
+For a no-key, no-model smoke check after the base Python dependencies are installed:
+
+```bash
+PYTHONPATH=src python scripts/smoke_local_route.py
+```
+
+This exercises the real router with injected fixtures, without starting Ollama or MLX.
+See [the Apple Silicon benchmark recipe and receipt](docs/APPLE_SILICON_PROOF.md)
+for the separate, optional on-device comparison.
+
 ## Python usage
 ```python
 import asyncio
